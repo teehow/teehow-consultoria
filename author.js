@@ -59,9 +59,28 @@ function authorTeaser() {
   const a=authorCopy[state.language];
   return '<aside class="author-teaser"><div class="wrap"><p>'+a.homeNote+'</p><a class="text-link" href="'+link('author')+'">'+a.author+' →</a></div></aside>';
 }
+const seriesSocialLinks = [
+  ['Instagram', 'https://www.instagram.com/ecosdomundopartido/'],
+  ['Facebook', 'https://www.facebook.com/ecosdomundopartido/'],
+  ['TikTok', 'https://www.tiktok.com/@ecosdomundopartido'],
+  ['YouTube', 'https://www.youtube.com/@ecosdomundopartido'],
+  ['Threads', 'https://www.threads.com/@ecosdomundopartido'],
+];
+
+function seriesSocialProfiles(language) {
+  const heading = language === 'pt'
+    ? 'Redes sociais de Ecos do Mundo Partido'
+    : 'Follow Ecos do Mundo Partido';
+  const links = seriesSocialLinks.map(([name, url]) =>
+    '<li><a class="text-link" href="' + url + '">' + name + '</a></li>'
+  ).join('');
+  return '<section aria-labelledby="series-social-title"><h3 id="series-social-title">' +
+    heading + '</h3><p>@ecosdomundopartido</p><ul>' + links + '</ul></section>';
+}
+
 function aboutPage(c) {
   const a=authorCopy[state.language];
-  return pageHead(a.aboutTitle,a.aboutIntro,c)+'<section class="section"><div class="wrap product-grid"><div><span class="kicker">Tee How</span><h2>'+a.professional+'</h2><p>'+a.professionalText+'</p>'+button(a.services,link('services'),'secondary')+'</div><article class="about-literary"><span class="kicker">'+a.personal+'</span><h2>'+a.literary+'</h2><p>'+a.literaryText+'</p>'+button(a.author,link('author'))+'</article></div></section>'+contactBand(c);
+  return pageHead(a.aboutTitle,a.aboutIntro,c)+'<section class="section"><div class="wrap product-grid"><div><span class="kicker">Tee How</span><h2>'+a.professional+'</h2><p>'+a.professionalText+'</p>'+button(a.services,link('services'),'secondary')+'</div><article class="about-literary"><span class="kicker">'+a.personal+'</span><h2>'+a.literary+'</h2><p>'+a.literaryText+'</p>'+button(a.author,link('author'))+seriesSocialProfiles(state.language)+'</article></div></section>'+contactBand(c);
 }
 function authorPage() {
   const a=authorCopy[state.language];
