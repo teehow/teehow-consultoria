@@ -72,10 +72,15 @@ function seriesSocialProfiles(language) {
     ? 'Redes sociais de Ecos do Mundo Partido'
     : 'Follow Ecos do Mundo Partido';
   const links = seriesSocialLinks.map(([name, url]) =>
-    '<li><a class="text-link" href="' + url + '">' + name + '</a></li>'
+    '<li><a class="button secondary" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:#fff" href="' +
+    url + '" aria-label="' + name + '" title="' + name + '">' +
+    '<img src="https://cdn.jsdelivr.net/npm/simple-icons@v14/icons/' + name.toLowerCase() +
+    '.svg" width="22" height="22" alt="" aria-hidden="true"></a></li>'
   ).join('');
   return '<section aria-labelledby="series-social-title"><h3 id="series-social-title">' +
-    heading + '</h3><p>@ecosdomundopartido</p><ul>' + links + '</ul></section>';
+    heading + '</h3><p>@ecosdomundopartido</p>' +
+    '<ul role="list" style="display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0">' +
+    links + '</ul></section>';
 }
 
 function aboutPage(c) {
